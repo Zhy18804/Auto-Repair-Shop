@@ -1,0 +1,38 @@
+body {
+    margin: 0;
+    background-color:whitesmoke;
+    font-family: 'sans-serif';
+}
+
+#navBar {
+    display: flex;
+    width: 100%;
+    background-color: black;
+}
+
+#navLink {
+    list-style: none;
+    display: flex;
+    margin: 10px 0 10px auto;
+}
+
+#navLogo {
+    margin: 10px 0 10px 25px;
+    font-size: 20px;
+    border-bottom: solid 3px white;
+}
+
+#navLogo a {
+    color: white; 
+    text-decoration: none;
+}
+
+#navLink li a {
+    text-decoration: none;
+    padding: 0 10px;
+    margin: 0 10px;
+
+    border-bottom: solid 3px white;
+    color: white; 
+    font-size: 18px;
+}

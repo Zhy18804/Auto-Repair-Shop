@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Add Motorcycle</title>
+        <link rel="stylesheet" href="nav.css">
+        <link rel="stylesheet" href="addMotor.css">
+    </head>
+    <body>
+        <div id="navBar">
+            <div id="navLogo"><a href="index.html"><strong>moto repair store</strong></a></div>
+            
+            <ul id="navLink">
+                <li><a href="addMotor.html">Add Motorcycle</a></li>
+                <li><a href="payment.html">Payment</a></li>
+                <li><a href="services.html">Services</a></li>
+                <li><a href="staff.html">Staff</a></li>
+                <li><a href="suppliers.html">Suppliers</a></li>
+                <li><a href="statistics.html">Statistics</a></li>
+            </ul>
+        </div>
+
+        <p id="title"><strong>Add Motocycle</strong></p>
+        
+        <form id="addMotorForm">
+            <label for="name">Customer Name:</label><br>
+            <input type="text" id="customer" required><br>
+            
+            <label for="contact">Contact Number:</label><br>
+            <input type="tel" id="contact" pattern="[0-9]{10,12}" required><br>
+                
+            <label for="model">Motorcycle Model:</label><br>
+            <input type="text" id="model" required><br>
+            
+            <label for="plate">License Plate:</label><br>
+            <input type="text" id="plate" required><br>
+
+            <label>Service:</label><br>
+            <select id="service"></select><br>
+
+            <label>Service Price:</label><br>
+            <input type="number" id="servicePrice" readonly><br>
+
+            <label for="price">Service Status:</label><br>
+            <select id="serviceStat" required>
+                <option value="Pending">Pending</option>
+                <option value="Booked">Booked</option>
+            </select><br>
+
+            <label for="status">Payment Status:</label><br>
+            <select id="paymentStat" required>
+                <option value="Pending">Pending</option>
+                <option value="Completed">Completed</option>
+            </select><br>
+
+            <input type="submit" value="Add">
+        </form>
+
+        <script type="module" src="Js/addMotor.js"></script>
+    </body> 
+    </html>

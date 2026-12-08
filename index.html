@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>auto repair shop</title>
+        <link rel="stylesheet" href="nav.css">
+        <link rel="stylesheet" href="index.css">
+    </head>
+    <body>
+        <div id="navBar">
+            <div id="navLogo"><a href="index.html"><strong>moto repair store</strong></a></div>
+            
+            <ul id="navLink">
+                <li><a href="addMotor.html">Add Motorcycle</a></li>
+                <li><a href="payment.html">Payment</a></li>
+                <li><a href="services.html">Services</a></li>
+                <li><a href="staff.html">Staff</a></li>
+                <li><a href="suppliers.html">Suppliers</a></li>
+                <li><a href="statistics.html">Statistics</a></li>
+            </ul>
+        </div>
+            
+        <div id="searchBar">
+            <input type="text" id="searchInput" placeholder="Search...">
+            <button id="clearSearch">Clear</button>
+        </div>
+
+        <div id="pending"></div>
+        <div id="booked"></div>
+        <div id="completed"></div>
+
+        <script type="module" src="Js/index.js"></script>
+    </body> 
+</html>
+    
+    
+    <!-- contents
+1. dashboard 
+    show:
+    - status of each motocycle in the workshop /
+    
+    function:
+    - search bar /
+    - delete button 
+
+2. menu to add new motocycle to the list
+    show: 
+    - area to enter motocycle information /
+
+    function: 
+    - add the new motocycle properly into the other pages /
+    
+3. payment listing page
+    show: 
+    - all payments /
+    
+    function: 
+    - mark as complete or not /
+    
+4. statistics page
+    show:
+    * monthly
+    - total revenue
+        
+    - number of motocycles bookings
+    - number of motocycles pending
+    - number of motocycles completed
+    
+    function:
+    - calculate stuff automatically
+
+5. services listing page
+    show: 
+    - list of available services
+    
+
+6. staff listing
+    show: 
+    - list of staff
+    - names and role
+
+7. supplier listing
+    show:
+    - list of supplier
+    - supplier company name and contact
+-->

@@ -1,0 +1,55 @@
+#paymentContainer {
+    width: 85%;
+    margin: 30px auto;
+}
+
+#paymentList {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.paymentCard {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    background-color: white;
+    border: 1px solid black;
+    padding: 12px 20px;
+}
+
+.paymentInfo {
+    display: flex;
+    align-items: center;
+    gap: 35px;
+    font-size: 17px;
+}
+
+.paymentSelect {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.paymentSelect select {
+    padding: 7px;
+    border: 1px solid black;
+    background-color: white;
+}
+
+#paymentActions {
+    display: flex;
+    margin-top: 20px;
+}
+
+#savePayments {
+    background-color: white;
+    border: 1px solid black;
+    padding: 10px 20px;
+}
+
+#savePayments:hover {
+    background-color: black;
+    color: white;
+}

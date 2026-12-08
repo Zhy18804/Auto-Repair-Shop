@@ -1,0 +1,93 @@
+import { motorcyclesInitial, initializeData} from "./initialData.js"
+import {saveMotorcycles, getMotorcycles } from "./dataFunc.js"
+
+function displayMotorcycles(motorcycles) {
+    const pending = document.getElementById("pending");
+    const booked = document.getElementById("booked");
+    const done = document.getElementById("completed");
+
+    pending.innerHTML = "";
+    booked.innerHTML = "";
+    done.innerHTML = "";
+
+    motorcycles.forEach(function(motor) {
+        let i = motorcycles.indexOf(motor);
+        let card = `
+            <div class="motorCard" data-index="${i}">            
+                <div class="motorHeader">
+                <p><strong>${motor.model}</strong></p>
+                <p class="paymentStatus ${motor.paymentStat.toLowerCase()}">
+                    ${motor.paymentStat}
+                </p>
+            </div>
+
+            <hr>
+            <p>Customer: ${motor.customer}</p>
+            <p>Contact: ${motor.contact}</p>
+            <p>Plate: ${motor.plate}</p>
+            <p>Service: ${motor.service}</p>
+            <p>Price: RM${motor.servicePrice}</p>
+            <p>Workshop Status: ${motor.serviceStat}</p>
+
+            <button class="del">Delete</button>
+        </div>`;
+
+        if (motor.serviceStat === "Pending") {
+            pending.innerHTML += card;
+        }
+        else if (motor.serviceStat === "Booked") {
+            booked.innerHTML += card;
+        }
+        else if (motor.serviceStat === "Completed") {
+            done.innerHTML += card;
+        }
+    });
+
+}
+
+function searchMotorcycles(searchText = "") {
+    let motorcycles = getMotorcycles();
+    let filteredMotorcycles;
+
+    filteredMotorcycles = motorcycles.filter(function(motor) {
+        return (
+            motor.model.toLowerCase().search(searchText.toLowerCase()) !== -1 ||
+            motor.plate.toLowerCase().search(searchText.toLowerCase()) !== -1
+        );
+    });
+
+    displayMotorcycles(filteredMotorcycles);
+    attachDeleteListeners();
+}
+
+function attachDeleteListeners() {
+    document.querySelectorAll(".del").forEach(button => {
+        button.addEventListener("click", function() {
+
+            let motorcycles = getMotorcycles();  
+            let index = this.parentElement.dataset.index;
+            
+            motorcycles.splice(index, 1);
+            
+            saveMotorcycles(motorcycles)
+            searchMotorcycles();
+        });
+    });
+}    
+
+initializeData();
+
+const searchInput = document.getElementById("searchInput");
+const clearButton = document.getElementById("clearSearch");
+
+searchInput.addEventListener("input", function() {
+    searchMotorcycles(searchInput.value.toLowerCase());
+});
+
+clearButton.addEventListener("click", function() {
+    searchInput.value = "";
+    searchMotorcycles();
+});
+
+displayMotorcycles(getMotorcycles());
+attachDeleteListeners();
