@@ -47,14 +47,14 @@ function displayMotorcycles(motorcycles) {
 
 function searchMotorcycles(searchText = "") {
     let motorcycles = getMotorcycles();
-    let filteredMotorcycles;
+    let filteredMotorcycles = [];
 
-    filteredMotorcycles = motorcycles.filter(function(motor) {
-        return (
-            motor.model.toLowerCase().search(searchText.toLowerCase()) !== -1 ||
-            motor.plate.toLowerCase().search(searchText.toLowerCase()) !== -1
-        );
-    });
+    for (let i = 0; i < motorcycles.length; i++) {
+        if (motorcycles[i].model.toLowerCase().search(searchText.toLowerCase()) !== -1 ||
+            motorcycles[i].plate.toLowerCase().search(searchText.toLowerCase()) !== -1) {
+            filteredMotorcycles.push(motorcycles[i]);
+        }
+    }
 
     displayMotorcycles(filteredMotorcycles);
     attachDeleteListeners();

@@ -1,6 +1,7 @@
-import { getServices, saveServices, initializeServices } from "./services.js";
+import { getServices, saveServices } from "./dataFunc.js";
+import { initializeData } from "./initialData.js";
 
-initializeServices();
+initializeData();
 
 let services = getServices();
 
@@ -10,12 +11,11 @@ function displayServices() {
     serviceList.innerHTML = "";
 
     services.forEach(function(service, i) {
-        serviceList.innerHTML += `
-            <div class="serviceCard">
+        serviceList.innerHTML += 
+            `<div class="serviceCard">
                 <p>${service.name}</p>
                 <p>RM${service.price}</p>
-            </div>
-        `;
+            </div>`;
     });
 }
 

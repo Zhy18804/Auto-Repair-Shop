@@ -6,8 +6,8 @@ initializeData();
 const motorForm = document.getElementById("addMotorForm");
 const serviceSelect = document.getElementById("service");
 const servicePrice = document.getElementById("servicePrice");
-
 let services = getServices();
+
 services.forEach(function(service) {
     let option = document.createElement("option");
 
@@ -19,9 +19,14 @@ services.forEach(function(service) {
 
 // update price according to selected service
 serviceSelect.addEventListener("change", function() {
-    let selectedService = services.find(function(service) {
-        return service.name === serviceSelect.value;
-    });
+    let selectedService;
+
+    for (let i = 0; i < services.length; i++) {
+        if (services[i].name === serviceSelect.value) {
+            selectedService = services[i];
+            break;
+        }
+    }
 
     servicePrice.value = selectedService.price;
 });

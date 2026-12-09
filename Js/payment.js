@@ -1,4 +1,4 @@
-import { motorcyclesInitial, initializeData} from "./initialData.js"
+import { initializeData } from "./initialData.js"
 import { getMotorcycles, saveMotorcycles } from "./dataFunc.js";
 
 function displayPayments() {
@@ -47,4 +47,4 @@ function savePaymentChanges() {
 initializeData();
 
 document.getElementById("savePayments").addEventListener("click", savePaymentChanges);
-displayPayments();
+displayPayments();  
