@@ -1,40 +1,44 @@
+
 body {
     margin: 0;
-    background-color:whitesmoke;
-    font-family: 'sans-serif';
+    background-color: whitesmoke;
+    font-family: sans-serif;
 }
 
 #navBar {
     display: flex;
-    width: 100%;
+    align-items: center;
     background-color: black;
+    width: 100%;
+}
+
+#navLogo {
+    margin: 15px 25px;
+    font-size: 20px;
+}
+
+#navLogo a {
+    color: white;
+    text-decoration: none;
 }
 
 #navLink {
     list-style: none;
     display: flex;
-    margin: 10px 0 10px auto;
-}
-
-#navLogo {
-    margin: 10px 0 10px 25px;
-    font-size: 20px;
-    border-bottom: solid 3px white;
-}
-
-#navLogo a {
-    color: white; 
-    text-decoration: none;
+    margin: 10px 25px 10px auto;
 }
 
 #navLink li a {
     text-decoration: none;
-    padding: 0 10px;
-    margin: 0 10px;
+    padding: 10px;
+    margin: 0 5px;
 
-    border-bottom: solid 3px white;
-    color: white; 
-    font-size: 18px;
+    color: white;
+    font-size: 16px;
+}
+
+#navLink li a:hover {
+    color: dodgerblue;
 }
 
 #dropdown {
@@ -44,18 +48,16 @@ body {
 #dropdownMenu {
     display: none;
     position: absolute;
-    top: 100%;
     right: 0;
-
+    padding: 5px;
+    
+    border-radius: 15px;
     list-style: none;
-    padding: 10px 0;
-    margin: 0;
-
     background-color: black;
 }
 
 #dropdownMenu li {
-    padding: 10px 0;
+    padding: 8px 0;
 }
 
 #dropdownMenu li a {

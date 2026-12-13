@@ -14,7 +14,7 @@
     padding: 10px;
 }
 
-#pending, #booked {
+#servicePending, #serviceBooked, #serviceCompleted {
     display: grid;
     margin: 20px;
     grid-template-columns: repeat(4, 1fr);
@@ -37,14 +37,19 @@
     font-size: 13px;
 }
 
+.booked {
+    background-color: #DBEAFE;
+    color: #1D4ED8;
+}
+
 .pending {
-    background-color: #fff3cd;
-    color: #856404;
+    background-color: #FEF3C7;
+    color: #B45309;
 }
 
 .completed {
-    background-color: #d4edda;
-    color: #155724;
+    background-color: #DCFCE7;
+    color: #15803D;
 }
 
 .del {

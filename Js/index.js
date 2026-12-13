@@ -2,13 +2,13 @@ import { motorcyclesInitial, initializeData} from "./initialData.js"
 import {saveMotorcycles, getMotorcycles } from "./dataFunc.js"
 
 function displayMotorcycles(motorcycles) {
-    const pending = document.getElementById("pending");
-    const booked = document.getElementById("booked");
-    const done = document.getElementById("completed");
+    const pending = document.getElementById("servicePending");
+    const booked = document.getElementById("serviceBooked");
+    const completed = document.getElementById("serviceCompleted");
 
     pending.innerHTML = "";
     booked.innerHTML = "";
-    done.innerHTML = "";
+    completed.innerHTML = "";
 
     motorcycles.forEach(function(motor) {
         let i = motorcycles.indexOf(motor);
@@ -16,8 +16,8 @@ function displayMotorcycles(motorcycles) {
             <div class="motorCard" data-index="${i}">            
                 <div class="motorHeader">
                 <p><strong>${motor.model}</strong></p>
-                <p class="paymentStatus ${motor.paymentStat.toLowerCase()}">
-                    ${motor.paymentStat}
+                <p class="paymentStatus ${motor.serviceStat.toLowerCase()}">
+                    ${motor.serviceStat}
                 </p>
             </div>
 
@@ -27,7 +27,7 @@ function displayMotorcycles(motorcycles) {
             <p>Plate: ${motor.plate}</p>
             <p>Service: ${motor.service}</p>
             <p>Price: RM${motor.servicePrice}</p>
-            <p>Workshop Status: ${motor.serviceStat}</p>
+            <p>Payment Status: ${motor.paymentStat}</p>
 
             <button class="del">Delete</button>
         </div>`;
@@ -39,7 +39,7 @@ function displayMotorcycles(motorcycles) {
             booked.innerHTML += card;
         }
         else if (motor.serviceStat === "Completed") {
-            done.innerHTML += card;
+            completed.innerHTML += card;
         }
     });
 
