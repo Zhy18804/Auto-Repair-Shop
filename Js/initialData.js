@@ -112,19 +112,19 @@ export const motorcyclesInitial = [
 export const servicesInitial = [
     {
         name: "Oil Change (RM35)",
-        image: "../Pic/oilchange.jpg"
+        image: "Pic/oilchange.jpg"
     },
     {
         name: "Brake Inspection (RM25)",
-        image: "../Pic/brakeinspection.jpg"
+        image: "Pic/brakeinspection.jpg"
     },
     {
         name: "Tyre Replacement (RM100)",
-        image: "../Pic/tyrereplacement.jpg"
+        image: "Pic/tyrereplacement.jpg"
     },
     {
         name: "Engine Repair (RM250)",
-        image: "../Pic/enginerepair.jpg"
+        image: "Pic/enginerepair.jpg"
     }
 ];
 
