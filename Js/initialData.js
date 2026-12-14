@@ -100,6 +100,16 @@ export const motorcyclesInitial = [
         paymentStat: "Pending"
     },
     {
+        customer: "Jeremy",
+        contact: "0179387493",
+        model: "Honda Wave 125",
+        plate: "JWR9383",
+        service: "Oil Change",
+        servicePrice: 35,
+        serviceStat: "Completed",
+        paymentStat: "Pending"
+    },
+    {
         customer: "Thomas",
         contact: "0145678901",
         model: "Suzuki Raider R150",

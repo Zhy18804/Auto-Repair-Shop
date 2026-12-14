@@ -42,7 +42,6 @@ function displayMotorcycles(motorcycles) {
             completed.innerHTML += card;
         }
     });
-
 }
 
 function searchMotorcycles(searchText = "") {

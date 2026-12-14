@@ -1,4 +1,4 @@
-import { initializeData } from "./initialData.js"
+import { initializeData } from "./initialData.js";
 import { getMotorcycles, saveMotorcycles } from "./dataFunc.js";
 
 function displayPayments() {
@@ -9,8 +9,8 @@ function displayPayments() {
 
     motorcycles.forEach(function(motor, i) {
         let card = `
-            <div class="paymentCard" data-index="${i}">
-                <div class="paymentInfo">
+            <div class="card" data-index="${i}">
+                <div class="info">
                     <p><strong>${motor.model}</strong></p>
                     <p>Service: ${motor.service}</p>
                     <p>Price: RM${motor.servicePrice}</p>
@@ -25,7 +25,16 @@ function displayPayments() {
                     </select>
                 </div>
 
+                <div class="serviceSelect">
+                    <label>Service:</label>
+                    <select class="serviceStatus">
+                        <option value="Booked" ${motor.serviceStat === "Booked" ? "selected" : ""}>Booked</option>
+                        <option value="Pending" ${motor.serviceStat === "Pending" ? "selected" : ""}>Pending</option>
+                        <option value="Completed" ${motor.serviceStat === "Completed" ? "selected" : ""}>Completed</option>
+                    </select>
+                </div>
             </div>`;
+
         paymentList.innerHTML += card;
     });
 }
@@ -33,18 +42,20 @@ function displayPayments() {
 function savePaymentChanges() {
     let motorcycles = getMotorcycles();
 
-    document.querySelectorAll(".paymentCard").forEach(function(card) {
+    document.querySelectorAll(".card").forEach(function(card) {
         let index = card.dataset.index;
-        let status = card.querySelector(".paymentStatus").value;
 
-        motorcycles[index].paymentStat = status;
+        let paymentStatus = card.querySelector(".paymentStatus").value;
+        let serviceStatus = card.querySelector(".serviceStatus").value;
+
+        motorcycles[index].paymentStat = paymentStatus;
+        motorcycles[index].serviceStat = serviceStatus;
     });
 
     saveMotorcycles(motorcycles);
-    alert("Payment changes saved successfully!");
+    alert("Changes saved successfully!");
 }
 
 initializeData();
-
-document.getElementById("savePayments").addEventListener("click", savePaymentChanges);
-displayPayments();  
+document.getElementById("save").addEventListener("click", savePaymentChanges);
+displayPayments();
