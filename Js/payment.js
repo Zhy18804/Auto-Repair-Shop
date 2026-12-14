@@ -13,7 +13,6 @@ function displayPayments() {
                 <div class="info">
                     <p><strong>${motor.model}</strong></p>
                     <p>Service: ${motor.service}</p>
-                    <p>Price: RM${motor.servicePrice}</p>
                     <p>Contact: ${motor.contact}</p>
                 </div>
 

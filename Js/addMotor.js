@@ -17,20 +17,6 @@ services.forEach(function(service) {
     serviceSelect.appendChild(option);
 });
 
-// update price according to selected service
-serviceSelect.addEventListener("change", function() {
-    let selectedService;
-
-    for (let i = 0; i < services.length; i++) {
-        if (services[i].name === serviceSelect.value) {
-            selectedService = services[i];
-            break;
-        }
-    }
-
-    servicePrice.value = selectedService.price;
-});
-
 // submit button
 motorForm.addEventListener("submit", function(event) {
     event.preventDefault();
@@ -41,7 +27,6 @@ motorForm.addEventListener("submit", function(event) {
         model: document.getElementById("model").value,
         plate: document.getElementById("plate").value,
         service: document.getElementById("service").value,
-        servicePrice: document.getElementById("servicePrice").value,
         serviceStat: document.getElementById("serviceStat").value,
         paymentStat: document.getElementById("paymentStat").value
     };

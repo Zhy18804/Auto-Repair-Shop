@@ -14,7 +14,6 @@ function displayServices() {
         serviceList.innerHTML += 
             `<div class="serviceCard">
                 <p>${service.name}</p>
-                <p>RM${service.price}</p>
             </div>`;
     });
 }

@@ -26,7 +26,6 @@ function displayMotorcycles(motorcycles) {
             <p>Contact: ${motor.contact}</p>
             <p>Plate: ${motor.plate}</p>
             <p>Service: ${motor.service}</p>
-            <p>Price: RM${motor.servicePrice}</p>
             <p>Payment Status: ${motor.paymentStat}</p>
 
             <button class="del">Delete</button>
