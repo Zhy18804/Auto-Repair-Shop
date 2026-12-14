@@ -13,6 +13,7 @@ function displayServices() {
     services.forEach(function(service, i) {
         serviceList.innerHTML += 
             `<div class="serviceCard">
+                <img src="${service.image}" alt="${service.name}">
                 <p>${service.name}</p>
             </div>`;
     });
